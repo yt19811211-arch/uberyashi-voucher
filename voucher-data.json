@@ -1,0 +1,11 @@
+{
+  "lot": "UBY-20260524-0001",
+  "issuer": "UberyashiEats Authority",
+  "recipient": "Marico.Ushimi.",
+  "issued": "2026-05-24",
+  "expires": "2026-12-31",
+  "status": "UNUSED",
+  "algorithm": "SHA-256 demo signature",
+  "signature": "421B49171B6EFB87676643D4BF417F8111FED77C529BCB188C047693F1E018FE",
+  "password_sha256": "1411da61b0736466ccf401905c72e2f33d0f0262d7b63f8d13f177d1cdc91c08"
+}

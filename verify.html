@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UberyashiEats Voucher Verification</title>
+<style>
+  :root {
+    --green:#06281f; --green2:#0b3b2f; --gold:#d7b15d; --paper:#fff9ea; --ok:#7ff0b6;
+  }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center;
+    background: radial-gradient(circle at 20% 10%, #215745 0, transparent 30%),
+                linear-gradient(135deg, #041610, #0b2f26 55%, #020806);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color:var(--paper);
+  }
+  .card {
+    width:min(92vw, 520px); border:1px solid rgba(215,177,93,.55);
+    border-radius:26px; padding:28px; box-shadow:0 20px 80px rgba(0,0,0,.45);
+    background: linear-gradient(160deg, rgba(6,40,31,.96), rgba(8,55,43,.92));
+    position:relative; overflow:hidden;
+  }
+  .holo {
+    position:absolute; inset:-40%;
+    background: conic-gradient(from 90deg, transparent, rgba(255,255,255,.14), rgba(215,177,93,.2), rgba(120,255,210,.12), transparent);
+    filter: blur(22px); opacity:.45; animation:spin 9s linear infinite;
+  }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .content { position:relative; z-index:1; }
+  .brand { letter-spacing:.04em; font-size:28px; font-weight:800; }
+  .brand small { font-size:10px; color:var(--gold); vertical-align:middle; margin:0 3px; letter-spacing:.12em; }
+  .sub { color:var(--gold); margin-top:4px; font-size:13px; letter-spacing:.18em; }
+  input {
+    width:100%; box-sizing:border-box; margin:24px 0 12px; padding:15px 16px;
+    border-radius:14px; border:1px solid rgba(215,177,93,.6);
+    background:rgba(255,255,255,.08); color:white; font-size:16px; outline:none;
+  }
+  button {
+    width:100%; padding:14px 16px; border:0; border-radius:14px;
+    background:var(--gold); color:#182018; font-weight:800; font-size:16px;
+  }
+  .error { color:#ffb3b3; margin-top:12px; min-height:20px; }
+  .info { display:none; margin-top:24px; border-top:1px dashed rgba(215,177,93,.55); padding-top:18px; }
+  .row { display:flex; justify-content:space-between; gap:18px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.08); }
+  .k { color:#cfc6a8; }
+  .v { text-align:right; font-weight:700; }
+  .valid { color:var(--ok); font-weight:900; letter-spacing:.12em; margin-top:18px; }
+  .sig { word-break:break-all; font-size:11px; color:#d8d0bb; margin-top:8px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="holo"></div>
+    <div class="content">
+      <div class="brand">Uber<small>yashi</small>Eats</div>
+      <div class="sub">OFFICIAL VOUCHER VERIFICATION</div>
+
+      <input id="pw" type="password" placeholder="Password required">
+      <button onclick="verify()">VERIFY</button>
+      <div id="err" class="error"></div>
+
+      <section id="info" class="info">
+        <div class="row"><div class="k">Lot.No.</div><div class="v">UBY-20260524-0001</div></div>
+        <div class="row"><div class="k">Issuer</div><div class="v">UberyashiEats Authority</div></div>
+        <div class="row"><div class="k">Recipient</div><div class="v">Marico.Ushimi.</div></div>
+        <div class="row"><div class="k">Issued</div><div class="v">2026-05-24</div></div>
+        <div class="row"><div class="k">Expires</div><div class="v">2026-12-31</div></div>
+        <div class="row"><div class="k">Status</div><div class="v">UNUSED</div></div>
+        <div class="valid">SIGNATURE VALID / PASS</div>
+        <div class="sig">ALG: SHA-256 DEMO SIGNATURE<br>SIG: 421B49171B6EFB87676643D4BF417F8111FED77C529BCB188C047693F1E018FE</div>
+      </section>
+    </div>
+  </main>
+
+<script>
+const EXPECTED_HASH = "1411da61b0736466ccf401905c72e2f33d0f0262d7b63f8d13f177d1cdc91c08";
+
+async function sha256(text) {
+  const data = new TextEncoder().encode(text);
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function verify() {
+  const pw = document.getElementById("pw").value;
+  const hash = await sha256(pw);
+  if (hash === EXPECTED_HASH) {
+    document.getElementById("info").style.display = "block";
+    document.getElementById("err").textContent = "";
+  } else {
+    document.getElementById("info").style.display = "none";
+    document.getElementById("err").textContent = "Password incorrect.";
+  }
+}
+</script>
+</body>
+</html>
